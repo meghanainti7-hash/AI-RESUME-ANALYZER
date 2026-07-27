@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>AI Resume Analyzer</h1>
+            <p>Interviewer-Grade Resume Evaluation Report</p>
+        </header>
+
+        <!-- Main Card -->
+        <div class="card">
+            <div style="margin-bottom: 1.2rem;">
+                <label for="job-role" style="display: block; font-weight: 600; margin-bottom: 0.5rem; font-size: 0.95rem; color: var(--text-secondary);">
+                    Target Job Role:
+                </label>
+                <select id="job-role" style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.15); background: rgba(15, 23, 42, 0.85); color: #fff; font-size: 0.95rem; font-weight: 500; outline: none; cursor: pointer;">
+                    <option value="software_developer">💻 Software Developer / SDE</option>
+                    <option value="backend_developer">⚙️ Backend Developer</option>
+                    <option value="web_developer">🌐 Frontend / Web Developer</option>
+                    <option value="full_stack">⚡ Full Stack Developer</option>
+                    <option value="data_analyst">📊 Data Analyst</option>
+                    <option value="data_scientist">🤖 Data Scientist / ML Engineer</option>
+                    <option value="ai_engineer">🧠 AI / Prompt & GenAI Engineer</option>
+                    <option value="devops">☁️ DevOps / Cloud Engineer</option>
+                    <option value="cybersecurity">🛡️ Cybersecurity Analyst</option>
+                    <option value="mobile_developer">📱 Mobile App Developer (Android/iOS)</option>
+                </select>
+            </div>
+
+            <label class="file-drop-area" id="drop-area" for="resume-input" style="cursor: pointer; display: block;">
+            <span class="upload-icon">📄</span>
+            <span class="file-msg">Drag & drop your PDF resume here or <strong>browse</strong></span>
+            <input class="file-input" type="file" id="resume-input" accept="application/pdf,.pdf" style="display: none;">
+           </label>
+        <div id="file-info" style="margin-top: 10px; color: #34d399; font-weight: bold; text-align: center;"></div>
+
+            <button class="btn" id="analyze-btn" disabled>
+                <span id="btn-text">Analyze Resume</span>
+            </button>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-section hidden" id="results-section">
+            
+            <!-- Match Score Card -->
+            <div class="card score-card">
+                <h2>Interviewer Match Score</h2>
+                <div class="score-circle">
+                    <span id="score-value">0/100</span>
+                </div>
+            </div>
+
+            <!-- Clickable Section 1: Contact Information -->
+            <div class="card">
+                <div class="accordion-header" onclick="toggleAccordion('contact-content', 'contact-icon')">
+                    <span>📱 Contact & Professional Links</span>
+                    <span class="accordion-icon" id="contact-icon">▼</span>
+                </div>
+                <div class="accordion-content" id="contact-content">
+                    <div class="contact-grid" id="contact-container"></div>
+                </div>
+            </div>
+
+            <!-- Clickable Section 2: Format & Layout Structure -->
+            <div class="card">
+                <div class="accordion-header" onclick="toggleAccordion('format-content', 'format-icon')">
+                    <span>📐 Format & Layout Structure</span>
+                    <span class="accordion-icon" id="format-icon">▼</span>
+                </div>
+                <div class="accordion-content" id="format-content">
+                    <div class="contact-grid" id="format-container"></div>
+                </div>
+            </div>
+
+            <!-- Clickable Section 3: Detected Skills -->
+            <div class="card">
+                <div class="accordion-header" onclick="toggleAccordion('skills-content', 'skills-icon')">
+                    <span>✅ Detected Core Skills</span>
+                    <span class="accordion-icon" id="skills-icon">▼</span>
+                </div>
+                <div class="accordion-content" id="skills-content">
+                    <div class="tags-container" id="skills-container"></div>
+                </div>
+            </div>
+
+            <!-- Clickable Section 4: Missing Skills (Red Highlights) -->
+            <div class="card">
+                <div class="accordion-header" onclick="toggleAccordion('missing-content', 'missing-icon')">
+                    <span>⚠️ Missing Skills for Target Role</span>
+                    <span class="accordion-icon" id="missing-icon">▼</span>
+                </div>
+                <div class="accordion-content" id="missing-content">
+                    <div class="tags-container" id="missing-container"></div>
+                </div>
+            </div>
+
+            <!-- Clickable Section 5: Improvements & Feedback -->
+            <div class="card">
+                <div class="accordion-header" onclick="toggleAccordion('improvements-content', 'improvements-icon')">
+                    <span>💡 Interviewer Review & Improvements</span>
+                    <span class="accordion-icon" id="improvements-icon">▼</span>
+                </div>
+                <div class="accordion-content" id="improvements-content">
+                    <div id="improvements-container"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
